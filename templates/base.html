@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Isabelle</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body id="meu-site">
+
+    <div class="toggle-container" onclick="mudarModo()">
+        <img src="{{ url_for('static', filename='img/mymelody.png') }}" id="imagemCabeca" class="head-icon" alt="Trocar Tema">
+    </div>
+
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('projetos') }}">Projetos</a>
+        <a href="{{ url_for('contato') }}">Contato</a>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer style="text-align: center; padding: 20px; opacity: 0.7;">
+        &copy; 2026 Isabelle Silva Baga
+    </footer>
+
+    <script>
+        // Definimos os caminhos das imagens uma única vez usando Flask
+        const imgBatman = "{{ url_for('static', filename='img/batman.png') }}";
+        const imgMelody = "{{ url_for('static', filename='img/mymelody.png') }}";
+
+        // Função que roda assim que a página carrega
+        function carregarTema() {
+            const body = document.getElementById("meu-site");
+            const img = document.getElementById("imagemCabeca");
+            const temaSalvo = localStorage.getItem("tema");
+
+            if (temaSalvo === "dark") {
+                body.classList.add("dark-mode");
+                img.src = imgBatman;
+            } else {
+                body.classList.remove("dark-mode");
+                img.src = imgMelody;
+            }
+        }
+
+        // Função para trocar o modo
+        function mudarModo() {
+            const body = document.getElementById("meu-site");
+            const img = document.getElementById("imagemCabeca");
+            
+            body.classList.toggle("dark-mode");
+
+            if (body.classList.contains("dark-mode")) {
+                img.src = imgBatman;
+                localStorage.setItem("tema", "dark");
+            } else {
+                img.src = imgMelody;
+                localStorage.setItem("tema", "light");
+            }
+        }
+
+        // Executa ao abrir qualquer aba
+        carregarTema();
+    </script>
+</body>
+</html>

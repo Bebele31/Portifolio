@@ -1,0 +1,94 @@
+:root {
+    /* MODO CLARO - My Melody */
+    --bg-body: #fdf2f5;
+    --bg-card: #ffffff;
+    --text-color: #495057;
+    --cor-forte: #ffafcc; /* Rosa Pastel */
+    --cor-secundaria: #a2d2ff; /* Azul Pastel */
+}
+
+body.dark-mode {
+    /* MODO ESCURO - Batman */
+    --bg-body: #05070a;
+    --bg-card: #12171f;
+    --text-color: #e6edf3;
+    --cor-forte: #ff0054; /* Rosa Choque Vibrante */
+    --cor-secundaria: #0077ff; /* Azul Royal Forte */
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    transition: background 0.5s ease, color 0.5s ease;
+    margin: 0;
+}
+
+/* Botão Flutuante da Cabeça */
+.toggle-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.toggle-container:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.head-icon {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+/* Navbar */
+nav {
+    background: var(--bg-card);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border-bottom: 2px solid var(--cor-forte);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin: 0 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--cor-forte);
+}
+
+/* Container e Cards */
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.card-geral {
+    background: var(--bg-card);
+    padding: 35px;
+    border-radius: 20px;
+    border-top: 6px solid var(--cor-secundaria);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+body.dark-mode .card-geral {
+    border-top-color: var(--cor-secundaria);
+    box-shadow: 0 0 20px rgba(0, 119, 255, 0.2);
+}
+
+.projeto-item {
+    background: rgba(162, 210, 255, 0.1);
+    padding: 15px;
+    border-left: 4px solid var(--cor-forte);
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
